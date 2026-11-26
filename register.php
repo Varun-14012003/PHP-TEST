@@ -107,7 +107,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
 
     if(empty($full_name) || empty($email) || empty($phone_number) || empty($pass)){
         echo '<script>alert("Fields cannot be empty")</script>';
-    }else if(filter_var($email, FILTER_VALIDATE_EMAIL)){
+    }else if(!filter_var($email, FILTER_VALIDATE_EMAIL)){
         echo '<script>alert("Invalid Email Format")</script>';
     } else{
         $sql = $conn->prepare('insert into users(full_name, email, phone, password_hash) values (?,?,?,?)');
